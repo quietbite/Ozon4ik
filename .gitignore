@@ -1,0 +1,19 @@
+# окружение
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# тяжёлые данные и модели
+data/
+*.joblib
+
+# логи и зависимости фронтенда
+catboost_info/
+node_modules/
+
+# редактор и система
+.vscode/
+.idea/
+.DS_Store
