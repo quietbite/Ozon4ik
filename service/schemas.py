@@ -41,4 +41,4 @@ class PricingResponse(BaseModel):
     category: str
     current_price: float
     scenarios: list[Scenario]
-    note: str
+    

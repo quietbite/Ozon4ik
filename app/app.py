@@ -72,7 +72,7 @@ sim_for = st.session_state.get("similar_for")
 if sim_for is not None:
     with st.container(border=True):
         head, close = st.columns([6, 1])
-        head.markdown(f"**Похожие на «{retail_name(sim_for)}»**")
+        head.markdown(f"**Часто смотрят вместе с «{retail_name(sim_for)}»**")
         if close.button("Закрыть"):
             st.session_state["similar_for"] = None
             st.rerun()

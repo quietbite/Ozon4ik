@@ -11,8 +11,6 @@ from service.schemas import (PricingResponse, RecommendResponse, SearchResponse,
 
 app = FastAPI(title="Ozon4ik API")
 
-PRICING_NOTE = "Оценка по наблюдательным данным, не причинный эффект."
-
 
 @app.get("/health")
 def health():
@@ -49,11 +47,11 @@ def pricing_scenarios(product_id: str):
     if p is None:
         raise HTTPException(404, "Товар не найден среди демо-товаров")
     meta = catalog.get_name(product_id)
-    name = meta["name"] if meta else f"Товар, арт. {product_id[:6].upper()}"
+    name = meta["name"] if meta else "Товар"
     scen = pricing.scenarios(product_id, p["category"], p["price"],
                              p["lag1"], p["roll4"], p["age"])
     return {"product_id": product_id, "name": name, "category": p["category"],
-            "current_price": p["price"], "scenarios": scen, "note": PRICING_NOTE}
+            "current_price": p["price"], "scenarios": scen}
 
 
 @app.get("/pricing/demo-products")

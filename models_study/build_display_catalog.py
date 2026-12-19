@@ -25,10 +25,9 @@ def stable_number(text: str) -> int:
 
 def make_name(product_id: str, category) -> str:
     """Название из существительного и прилагательного того же рода, плюс артикул."""
-    article = product_id[:ART_LEN].upper()
     words = CATEGORY_WORDS.get(category)
     if words is None:  # категория без словаря или без перевода
-        return f"Товар, арт. {article}"
+        return "Товар"
 
     n = stable_number(product_id)
     nouns, adjs = words["nouns"], words["adjs"]
@@ -36,7 +35,7 @@ def make_name(product_id: str, category) -> str:
     adj = adjs[(n // len(nouns)) % len(adjs)][GENDER_IDX[gender]]  # прилагательное нужного рода
     name = f"{adj} {noun}"
     name = name[0].upper() + name[1:]                    # заглавная только первая буква
-    return f"{name}, арт. {article}"
+    return name
 
 def main():
     prod = pd.read_csv(

@@ -74,7 +74,6 @@ def category_label(cat):
 def product_description(name, category, price):
     """Короткое описание. Честно помечено как сгенерированное: текста товаров в Olist нет."""
     return (f"{name} из категории «{category_label(category)}». "
-            f"Медианная цена в данных: {money(price)}. "
             f"Универсальный товар для дома, подарка и повседневной жизни. "
             "Подойдёт взрослым и детям, отлично смотрится как подарок "
             "на праздники, дни рождения и просто для себя. "
@@ -160,7 +159,7 @@ def retailrocket_card(item_id, on_similar_key):
         st.markdown(f"<div class='nw'><b>{retail_name(item_id)}</b></div>",
                     unsafe_allow_html=True)
         st.caption(f"арт. {item_id}")
-        return st.button("Похожие", key=on_similar_key, use_container_width=True)
+        return st.button("Часто смотрят вместе", key=on_similar_key, use_container_width=True)
 
 
 def olist_card(item, key):
