@@ -156,8 +156,10 @@ def retailrocket_card(item_id, on_similar_key):
     """Карточка рекомендации. Возвращает True, если нажали «Похожие»."""
     with st.container(border=True):
         hue = zlib.crc32(str(item_id).encode()) % 360
-        placeholder_box(f"hsl({hue},45%,88%)", "🛍️")
-        st.markdown(f"**Товар №{item_id}**")
+        placeholder_box(f"hsl({hue},45%,88%)", retail_name(item_id)[:1])
+        st.markdown(f"<div class='nw'><b>{retail_name(item_id)}</b></div>",
+                    unsafe_allow_html=True)
+        st.caption(f"арт. {item_id}")
         return st.button("Похожие", key=on_similar_key, use_container_width=True)
 
 
