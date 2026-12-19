@@ -42,7 +42,7 @@ else:
         with cols[i % 4]:
             if olist_card(it, f"open_{it['product_id']}"):
                 st.session_state["product"] = it  # карточка пойдёт на страницу товара
-                st.switch_page("pages/product.py")
+                st.switch_page("pages/2_Карточка_товара.py")
 
     # если вернулось ровно n, возможно, есть ещё
     if items and len(items) >= n and n < API_MAX:
@@ -50,6 +50,5 @@ else:
             st.session_state["search_n"] = min(n + PAGE, API_MAX)
             st.rerun()
 
-st.caption("Поиск работает по названиям категорий. Порядок результатов внутри категории "
-           "определяется порядком строк в данных, а не релевантностью.")
+
 footer()

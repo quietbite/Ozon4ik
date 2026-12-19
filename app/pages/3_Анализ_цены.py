@@ -74,9 +74,9 @@ c3.metric("Прогноз выручки", money(row["forecast_revenue"]),
 # ---------- Таблица ----------
 table = pd.DataFrame({
     "Множитель": df["multiplier"].map(mult_text),
-    "Цена, R$": df["price"].round(2),
+    "Цена, BYN": df["price"].round(2),
     "Прогноз продаж, шт./нед.": df["forecast_qty"].round(2),
-    "Прогноз выручки, R$": df["forecast_revenue"].round(2),
+    "Прогноз выручки, BYN": df["forecast_revenue"].round(2),
     "Изменение продаж, %": (df["qty_change"] * 100).round(1),
     "Изменение выручки, %": (df["revenue_change"] * 100).round(1),
 })
@@ -84,7 +84,7 @@ st.dataframe(table, hide_index=True, use_container_width=True)
 
 # ---------- График ----------
 st.markdown("**Прогноз выручки по сценариям**")
-chart = pd.DataFrame({"Выручка, R$": df["forecast_revenue"].values},
+chart = pd.DataFrame({"Выручка, BYN": df["forecast_revenue"].values},
                      index=df["multiplier"].map(mult_text).values)
 st.bar_chart(chart)
 

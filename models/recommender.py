@@ -28,7 +28,7 @@ def recommend(visitor_id, n=10):
     """Персональные рекомендации. Для неизвестного пользователя возвращает популярное."""
     b = load_bundle()
     u = b["user_idx"].get(visitor_id)
-    if u is None:  # важно именно "is None": строка 0 тоже допустима
+    if u is None:  
         return b["popular"][:n]
     ids, _ = b["als"].recommend(
         u, b["mat"][u], N=n, filter_already_liked_items=True
