@@ -27,7 +27,7 @@ st.subheader("Поиск")
 if not query:
     st.info("Введите запрос в строке вверху. Примеры: furniture, health beauty, toys.")
 else:
-    st.caption(f"Запрос: «{query}»")
+    st.caption(f"Категория: «{query}»")
     try:
         items = run_search(query, n)
     except ApiError as e:

@@ -7,6 +7,7 @@ import streamlit as st
 GUEST = "Гость"
 OTHER = "Ввести номер…"
 VISITORS = [GUEST, 2, 7, 23, OTHER]  # показательные посетители, ждём /visitors
+RATE = 0.5274
 
 FOOTER = ("Ozon4ik 2026")
 """Демо-каталог. Названия и описания товаров сгенерированы для демонстрации. "
@@ -38,7 +39,19 @@ CATEGORY_COLORS = {
     "housewares": "#d6eef0",
     "bed_bath_table": "#f0e6dc",
 }
-DEFAULT_COLOR = "#7B7C86"  
+DEFAULT_COLOR = "#C9CBE0"  
+
+CATEGORY_ICONS = {
+    "health_beauty": "🧴",
+    "furniture_decor": "🛋️",
+    "sports_leisure": "⚽",
+    "computers_accessories": "⌨️",
+    "toys": "🧸",
+    "watches_gifts": "⌚",
+    "housewares": "🫖",
+    "bed_bath_table": "🛏️",
+}
+DEFAULT_ICON = "📦"  # для категорий без иконки
 
 # Синтетические названия для товаров RetailRocket (в данных их нет)
 RETAIL_NAMES = [
@@ -59,11 +72,10 @@ def retail_name(item_id):
     return RETAIL_NAMES[_hash(item_id) % len(RETAIL_NAMES)]
 
 
-def money(x):
-    """74.99 -> '74,99 BYN'. Экранирование \\$ нужно, иначе Streamlit читает текст как формулу."""
-    s = f"{x:,.2f}".replace(",", " ").replace(".", ",") 
-    return s + " BYN"
-
+def money(x_brl):
+    x = float(x_brl) * float(RATE)
+    s = f"{x:,.2f}".replace(",", " ").replace(".", ",")
+    return f"{s} BYN"
 
 def category_label(cat):
     if not cat:
@@ -105,7 +117,7 @@ def header():
     st.markdown(CSS, unsafe_allow_html=True)
     
 
-    c1, c2, c3, c4 = st.columns([1.6, 4, 1.4, 1.6], vertical_alignment="bottom")
+    c1, c2, c3, c4 = st.columns([1.5, 5, 1.6, 1.2], vertical_alignment="bottom")
     c1.markdown("<div class='brand'>Ozon4ik</div>", unsafe_allow_html=True)
 
     with c2.form("search_form", border=False):
@@ -141,21 +153,21 @@ def placeholder_box(color, label=""):
 
 
 def category_image(cat, item_id=None):
-    """Картинка категории из assets, иначе заглушка цвета категории с инициалами."""
+    """Картинка категории из assets, иначе заглушка цвета категории с иконкой."""
     path = ASSETS / f"{cat}.jpg"
     if cat and path.exists():
         st.image(str(path), use_container_width=True)
     else:
         color = CATEGORY_COLORS.get(cat, DEFAULT_COLOR)
-        #initials = "".join(w[0] for w in (cat or "?").split("_")[:2]).upper()
-        placeholder_box(color, "")
+        icon = CATEGORY_ICONS.get(cat, DEFAULT_ICON)
+        placeholder_box(color, icon)
 
 
 def retailrocket_card(item_id, on_similar_key):
     """Карточка рекомендации. Возвращает True, если нажали «Похожие»."""
     with st.container(border=True):
         hue = zlib.crc32(str(item_id).encode()) % 360
-        placeholder_box(f"hsl({hue},45%,88%)", retail_name(item_id)[:1])
+        placeholder_box(f"hsl({hue},45%,88%)", "🛍️")
         st.markdown(f"<div class='nw'><b>{retail_name(item_id)}</b></div>",
                     unsafe_allow_html=True)
         st.caption(f"арт. {item_id}")
